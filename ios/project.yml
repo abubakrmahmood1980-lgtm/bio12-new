@@ -1,0 +1,45 @@
+name: Bio12Master
+options:
+  bundleIdPrefix: com.bio12
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "15.0"
+  defaultConfig: Release
+
+targets:
+  Bio12Master:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Bio12App
+        excludes:
+          - www
+          - Info.plist
+      - path: Bio12App/www
+        type: folder
+    info:
+      path: Bio12App/Info.plist
+    settings:
+      base:
+        PRODUCT_NAME: Bio12Master
+        PRODUCT_BUNDLE_IDENTIFIER: com.bio12.master
+        INFOPLIST_FILE: Bio12App/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        MARKETING_VERSION: "2.0"
+        CURRENT_PROJECT_VERSION: "2"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACCATALYST: NO
+        ENABLE_BITCODE: NO
+schemes:
+  Bio12Master:
+    build:
+      targets:
+        Bio12Master: all
+    run:
+      config: Debug
+    archive:
+      config: Release

@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+ios/build/
+ios/dist/
+*.xcuserdata
+*.xcworkspace/xcuserdata/

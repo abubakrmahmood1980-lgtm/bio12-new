@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' bio12: 'unsafe-inline' data: blob:; font-src 'self' bio12: data:; img-src 'self' bio12: data: blob:; connect-src 'none';" />
+  <title>زیندەزانی 12 نوێ - هەنگاو بەرەو 100</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiMwYjExMjAiIHN0cm9rZT0iIzEwYjk4MSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cGF0aCBkPSJNMTIgMTAgQzE4IDE0LCAyMiAxNCwgMjggMTAgTTEyIDMwIEMxOCAyNiwgMjIgMjYsIDI4IDMwIE0xMyAxMCBDMTMgMjAsIDI3IDIwLCAyNyAzMCBNMjcgMTAgQzI3IDIwLCAxMyAyMCwgMTMgMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEwYjk4MSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSIxNSIgeTE9IjE1IiB4Mj0iMjUiIHkyPSIxNSIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utd2lkdGg9IjEuOCIvPjxsaW5lIHgxPSIxNSIgeTE9IjI1IiB4Mj0iMjUiIHkyPSIyNSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjEuOCIvPjwvc3ZnPg==" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="print-brand-header">
+    <strong>زیندەزانی 12 نوێ - هەنگاو بەرەو 100</strong>
+    <span>پلاتفۆرمی فێربوونی زیرەک (بەندەکانی ١ تا ٨ — ١٠٠٪ ئۆفلاین)</span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-right">
+        <button id="menuToggle" class="icon-btn mobile-only" aria-label="پێڕست">☰</button>
+        <div class="brand" onclick="navigateTo('dashboard')">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="34" height="34">
+              <defs>
+                <linearGradient id="brandG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#10b981"/>
+                  <stop offset="50%" stop-color="#06b6d4"/>
+                  <stop offset="100%" stop-color="#6366f1"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#brandG)" opacity="0.18" stroke="url(#brandG)" stroke-width="2"/>
+              <path d="M12 10 C18 14, 22 14, 28 10 M12 30 C18 26, 22 26, 28 30 M13 10 C13 20, 27 20, 27 30 M27 10 C27 20, 13 20, 13 30" fill="none" stroke="url(#brandG)" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="15" y1="15" x2="25" y2="15" stroke="#34d399" stroke-width="1.6"/>
+              <line x1="15" y1="25" x2="25" y2="25" stroke="#38bdf8" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1><span class="brand-full">زیندەزانی 12 نوێ - هەنگاو بەرەو 100</span><span class="brand-short">زیندەزانی 12 نوێ</span></h1>
+            <span>وەشانی ٢.٠ • تەنها بەندەکانی ١ تا ٨</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="globalSearch" placeholder="گەڕان لە ٨ بەند، بانکی وزاری، وێنە HDـەکان، تەڵە و مۆشنگرافی..." autocomplete="off" />
+          <kbd class="search-kbd">/</kbd>
+        </div>
+        <div id="searchDropdown" class="search-dropdown hidden"></div>
+      </div>
+
+      <div class="topbar-left">
+        <div class="offline-pill" title="ئەم بەرنامەیە ١٠٠٪ بێ ئینتەرنێت کار دەکات">
+          <span>📡 ١٠٠٪ ئۆفلاین</span>
+        </div>
+        <div class="exclusion-pill" title="بەپێی بڕیاری وەزارەتی پەروەردە بەندی نۆیەم و دەیەم تەرک کراون">
+          <span class="dot"></span>
+          <span>بەندی ٩ و ١٠ تەرکن</span>
+        </div>
+        <div class="progress-pill" id="headerMasteryPill" title="ڕێژەی تەواوکردنی فلاش کارتەکان">
+          <span id="masteryPctText">٠٪</span>
+          <span class="pill-sub">شارەزایی</span>
+        </div>
+        <button id="reminderToggle" class="icon-btn reminder-btn" title="بیرخەرەوەی خوێندنی ڕۆژانە" aria-label="بیرخەرەوەی خوێندنی ڕۆژانە">
+          🔔
+          <span id="reminderDot" class="reminder-dot hidden"></span>
+        </button>
+        <button id="themeToggle" class="icon-btn" title="گۆڕینی دۆخی ڕووناک / تاریک" aria-label="گۆڕینی دۆخی ڕووناک و تاریک">☀️</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <div id="sidebarBackdrop" class="sidebar-backdrop hidden" onclick="closeMobileMenu()"></div>
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand-card">
+          <div class="sidebar-brand-title">زیندەزانی 12 نوێ</div>
+          <div class="sidebar-brand-sub">هەنگاو بەرەو 100 • وەشانی ٢.٠</div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">سەرەکی و شیکاری</div>
+          <button class="nav-item active" data-view="dashboard">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">داشبۆرد و نەخشەی وزاری</span>
+          </button>
+          <button class="nav-item" data-view="analytics">
+            <span class="nav-icon">📊</span>
+            <span class="nav-label">شیکاری وزاری ٢٠١١–٢٠٢٦</span>
+          </button>
+          <button class="nav-item" data-view="traps">
+            <span class="nav-icon">⚡</span>
+            <span class="nav-label">خەزێنەی تەڵە وزارییەکان</span>
+            <span class="nav-badge" id="badgeTraps">—</span>
+          </button>
+          <button class="nav-item" data-view="study-methods">
+            <span class="nav-icon">🧠</span>
+            <span class="nav-label">تەکنیکی زیرەکی خوێندن</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">ستۆدیۆی بینراو و زیرەک</div>
+          <button class="nav-item" data-view="guided">
+            <span class="nav-icon">🎓</span>
+            <span class="nav-label">تەختەی شەرحی ئاسان</span>
+            <span class="nav-badge live-badge">٨ بەند</span>
+          </button>
+          <button class="nav-item" data-view="diagrams">
+            <span class="nav-icon">🎨</span>
+            <span class="nav-label">ئەتڵەسی وێنە HDـەکان</span>
+            <span class="nav-badge" id="badgeDiagrams">٦٩</span>
+          </button>
+          <button class="nav-item" data-view="motion">
+            <span class="nav-icon">🎬</span>
+            <span class="nav-label">ستۆدیۆی مۆشنگرافی</span>
+            <span class="nav-badge live-badge" id="badgeMotion">١٦</span>
+          </button>
+          <button class="nav-item" data-view="infographics">
+            <span class="nav-icon">🗺️</span>
+            <span class="nav-label">ئینفۆگرافیکی بەندەکان</span>
+            <span class="nav-badge">٨</span>
+          </button>
+          <button class="nav-item" data-view="flashcards">
+            <span class="nav-icon">🃏</span>
+            <span class="nav-label">فلاش کارتی لایتنەر</span>
+            <span class="nav-badge" id="badgeCards">—</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">تاقیکردنەوە و بانکی وزاری</div>
+          <button class="nav-item" data-view="wizari-bank">
+            <span class="nav-icon">📜</span>
+            <span class="nav-label">بانکی وزاری ٢٠١١–٢٠٢٦</span>
+            <span class="nav-badge live-badge" id="badgeWizari">—</span>
+          </button>
+          <button class="nav-item" data-view="mistakes">
+            <span class="nav-icon">📕</span>
+            <span class="nav-label">دەفتەری هەڵەکانم</span>
+            <span class="nav-badge danger-badge" id="badgeMistakes">٠</span>
+          </button>
+          <button class="nav-item" data-view="predicted">
+            <span class="nav-icon">🎯</span>
+            <span class="nav-label">پرسیارە پێشبینیکراوەکان</span>
+            <span class="nav-badge" id="badgePredicted">—</span>
+          </button>
+          <button class="nav-item highlight-nav" data-view="mock-exam">
+            <span class="nav-icon">📝</span>
+            <span class="nav-label">تاقیکردنەوەی وزاری ٢٠٢٦–٢٠٢٧</span>
+            <span class="nav-badge gold-badge" id="badgeMock">٣×٥٠</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">کتێب و مەلزەمە (بەندی ١ تا ٨)</div>
+          <div id="chapterNavList" class="chapter-nav-list"></div>
+          <div class="excluded-chapters-note">
+            <span>🚫 بەندی ٩ و ١٠ تەرک کراون</span>
+            <small>لە تاقیکردنەوەی وزاری لابراون (٠ پرسیار لە ٢٠٢٣–٢٠٢٦)</small>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Viewport -->
+      <main class="main-content" id="mainContent">
+        <div class="loading-screen">
+          <div class="spinner"></div>
+          <p>بارکردنی زیندەزانی 12 نوێ - هەنگاو بەرەو 100...</p>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Fixed Bottom Quick-Nav Bar (<= 860px) -->
+    <nav class="mobile-bottom-bar no-print" id="mobileBottomBar" aria-label="ڕێنمایی خێرا">
+      <button class="bottom-nav-btn active" data-bview="dashboard" onclick="navigateTo('dashboard')">
+        <span class="bn-icon">🏠</span>
+        <span class="bn-label">سەرەکی</span>
+      </button>
+      <button class="bottom-nav-btn" data-bview="chapter" onclick="navigateTo('chapter')">
+        <span class="bn-icon">📚</span>
+        <span class="bn-label">بەندەکان</span>
+      </button>
+      <button class="bottom-nav-btn" data-bview="diagrams" onclick="navigateTo('diagrams')">
+        <span class="bn-icon">🎨</span>
+        <span class="bn-label">وێنەکان</span>
+      </button>
+      <button class="bottom-nav-btn" data-bview="wizari-bank" onclick="navigateTo('wizari-bank')">
+        <span class="bn-icon">📜</span>
+        <span class="bn-label">بانکی وزاری</span>
+      </button>
+      <button class="bottom-nav-btn" data-bview="mock-exam" onclick="navigateTo('mock-exam')">
+        <span class="bn-icon">📝</span>
+        <span class="bn-label">تاقیکردنەوە</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Fullscreen Diagram Modal -->
+  <div id="diagramModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" onclick="closeModal()"></div>
+    <div class="modal-body">
+      <div class="modal-header">
+        <h3 id="modalTitle"></h3>
+        <button class="icon-btn" onclick="closeModal()" aria-label="داخستن">✕</button>
+      </div>
+      <div id="modalContent" class="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Daily Study Reminder Modal -->
+  <div id="reminderModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reminderModalTitle">
+    <div class="modal-backdrop" onclick="closeReminderModal()"></div>
+    <div class="modal-body reminder-modal-body">
+      <div class="modal-header">
+        <h3 id="reminderModalTitle">🔔 بیرخەرەوەی خوێندنی ڕۆژانە</h3>
+        <button class="icon-btn" onclick="closeReminderModal()" aria-label="داخستن">✕</button>
+      </div>
+      <div id="reminderModalContent" class="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Core Data Modules (offline file:// friendly, zero CORS issues!) -->
+  <script>
+    window.BIO12 = {
+      chapters: {},
+      diagrams: [],
+      analytics: null,
+      mockExam: null,
+      mockExams: [],
+      motionLabs: [],
+      infographics: [],
+      guidedLessons: [],
+      wizariBank: []
+    };
+  </script>
+  <script src="data/exam_analytics.js"></script>
+  <script src="data/guided_lessons.js"></script>
+  <script src="data/ch1_data.js"></script>
+  <script src="data/ch2_data.js"></script>
+  <script src="data/ch3_data.js"></script>
+  <script src="data/ch4_data.js"></script>
+  <script src="data/ch5_data.js"></script>
+  <script src="data/ch6_data.js"></script>
+  <script src="data/ch7_data.js"></script>
+  <script src="data/ch8_data.js"></script>
+  <script src="data/mock_exam_2026_2027.js"></script>
+  <script src="data/mock_exams_suite.js"></script>
+  <script src="data/wizari_bank_ch1_4.js"></script>
+  <script src="data/wizari_bank_ch5_8.js"></script>
+
+  <!-- Visuals: 69 Redrawn HD Diagrams, 16 Motion Graphics Labs & 8 Infographics -->
+  <script src="visuals/diagrams_ch1_ch2.js"></script>
+  <script src="visuals/diagrams_ch3_ch4.js"></script>
+  <script src="visuals/diagrams_ch5_ch6.js"></script>
+  <script src="visuals/diagrams_ch7_ch8.js"></script>
+  <script src="visuals/diagrams_extra_ch1_4.js"></script>
+  <script src="visuals/diagrams_extra_ch5_8.js"></script>
+  <script src="visuals/motion_studio.js"></script>
+  <script src="visuals/motion_studio_part2.js"></script>
+  <script src="visuals/infographics.js"></script>
+
+  <!-- Main Application Controller -->
+  <script src="app.js"></script>
+</body>
+</html>

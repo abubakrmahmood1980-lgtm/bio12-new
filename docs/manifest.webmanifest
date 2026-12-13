@@ -1,0 +1,36 @@
+{
+  "name": "زیندەزانی 12 نوێ - هەنگاو بەرەو 100",
+  "short_name": "زیندەزانی 12 نوێ",
+  "description": "پلاتفۆڕمی گشتگیری ١٠٠٪ ئۆفلاینی زیندەزانی پۆلی ١٢ی زانستی — ٦٩ وێنەی HD، ١٦ مۆشنگرافی، ١,٥٣١ پرسیاری وزاری، ٣ تاقیکردنەوەی ٥٠ پرسیاری (تەنها بەندەکانی ١ تا ٨).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "ckb",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "categories": [
+    "education",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "icons/apple-touch-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

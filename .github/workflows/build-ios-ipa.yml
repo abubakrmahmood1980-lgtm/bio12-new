@@ -1,0 +1,71 @@
+name: Build iPhone & iPad IPA (v2.0)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/build-ios-ipa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Xcode version
+        run: xcodebuild -version
+
+      - name: Build Universal iPhone & iPad App (unsigned Release)
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project Bio12Master.xcodeproj \
+            -scheme Bio12Master \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package IPA (Payload/Bio12Master.app)
+        working-directory: ios
+        run: |
+          APP_PATH="build/Build/Products/Release-iphoneos/Bio12Master.app"
+          test -d "$APP_PATH"
+          test -f "$APP_PATH/www/index.html"
+          mkdir -p dist/Payload
+          cp -R "$APP_PATH" dist/Payload/
+          cd dist
+          zip -qr Bio12-Master-iOS-iPadOS-v2.0.ipa Payload
+          ls -lh Bio12-Master-iOS-iPadOS-v2.0.ipa
+
+      - name: Upload IPA Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bio12-Master-iOS-iPadOS-v2.0-IPA
+          path: ios/dist/Bio12-Master-iOS-iPadOS-v2.0.ipa
+          retention-days: 90
+
+      - name: Publish GitHub Release with iOS IPA and Android APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0
+          name: "زیندەزانی 12 نوێ - هەنگاو بەرەو 100 (وەشانی v2.0)"
+          body: |
+            ## زیندەزانی 12 نوێ - هەنگاو بەرەو 100 (وەشانی v2.0)
+
+            - **ئایفۆن و ئایپاد (.ipa):** دابەزاندن لە ڕێگەی AltStore / SideStore / TrollStore / Sideloadly / Xcode (١٠٠٪ ئۆفلاین).
+            - **ئەندرۆید (.apk):** ڕاستەوخۆ لەسەر هەموو مۆبایلێکی ئەندرۆید دادەبەزێت (٠ مۆڵەتی ئینتەرنێت + بیرخەرەوەی ڕۆژانە).
+            - **ئەپی ڕاستەوخۆی سافاری (بێ کۆمپیوتەر):** لینکەکەی GitHub Pages لە سافاری ئایفۆن/ئایپاد بکەرەوە و **Share ⬆️ → Add to Home Screen** هەڵبژێرە تا ١٠٠٪ ئۆفلاین کار بکات!
+          files: |
+            ios/dist/Bio12-Master-iOS-iPadOS-v2.0.ipa
+            releases/Bio12-Master-v2.0.apk
